@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div v-if="!isEditMode">
         <input v-model="title" @keyup.enter="submit"/>
         <button @click="submit">Add</button>
     </div>
@@ -11,6 +11,7 @@ import useTodoList from '../composables/useTodoList';
 const title = ref();
 
 const todoList = useTodoList();
+const isEditMode = todoList.isEditMode;
 
 function submit() {
     if (title.value) {

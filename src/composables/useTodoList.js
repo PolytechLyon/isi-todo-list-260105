@@ -5,6 +5,14 @@ const list = ref([]);
 const items = readonly(list);
 const editItemId = ref();
 const isEditMode = computed(() => editItemId.value !== undefined);
+const editedTitle = computed(() => {
+    if (editItemId.value === undefined) {
+        return undefined;
+    } else {
+        const item = list.value.find(item => item.id === editItemId.value)
+        return item?.title;
+    }
+});
 
 function add(title) {
     const id = lastId++;
@@ -15,6 +23,7 @@ function add(title) {
 }
 
 function remove(id) {
+    editItemId.value = undefined;
     list.value = list.value.filter(item => item.id !== id);
 }
 
@@ -41,5 +50,6 @@ export default function useTodoList() {
         isEditMode,
         cancelEdit,
         confirmEdit,
+        editedTitle,
     }
 }
